@@ -1,0 +1,632 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShipFix by Saksham â€” I Fix What Vibe Coding Can't (24â€“48h Production Rescue)</title>
+  <meta name="description" content="Take stuck Cursor, Lovable, Bolt, Replit, or Antigravity apps to clean, secure production in 24â€“48 hours. Fix Supabase RLS, auth, webhooks, and launch blockers. Pay after staging proof." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:title" content="ShipFix — I Fix What Vibe Coding Can't (24–48h Production Rescue)" />
+  <meta property="og:description" content="Lock down Supabase RLS, exposed API keys, auth & Stripe webhooks, and ship bug-free production in 24–48h. Pay after staging proof." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --subtle: #fafafa;
+      --ink: #09090b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --line-strong: #d4d4d8;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --risk: #dc2626;
+      --risk-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15.5px; letter-spacing: -0.02em; }
+    .mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13.5px;
+      letter-spacing: -0.03em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-ink { background: var(--ink); color: #fff; }
+    .btn-ink:hover { background: #27272a; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover { background: #047857; }
+    .btn-line { background: #fff; border-color: var(--line-strong); color: var(--ink); }
+    .btn-line:hover { background: #f4f4f5; }
+
+    .hero {
+      padding: 64px 0 46px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ok);
+      border: 1px solid #a7f3d0;
+      background: var(--ok-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    h1 {
+      font-size: clamp(34px, 5.2vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+    .sub {
+      font-size: 17.5px;
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 26px;
+    }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .guarantee-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+    .g-item strong { display: block; font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+    .g-item span { font-size: 13px; color: var(--muted); }
+
+    .section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    .section.tinted { background: var(--subtle); }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .sec-h {
+      font-size: 28px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .sec-p { font-size: 15px; color: var(--muted); max-width: 640px; margin-bottom: 24px; }
+
+    /* Interactive 7-Point Pre-Launch Risk Checker */
+    .audit-shell {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .check-grid { display: flex; flex-direction: column; gap: 9px; }
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .chk-row:hover { border-color: #a1a1aa; }
+    .chk-row.checked { border-color: #86efac; background: #f0fdf4; }
+    .chk-row input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .chk-t { font-size: 14px; font-weight: 750; color: var(--ink); }
+    .chk-d { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .score-card {
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 22px;
+      position: sticky;
+      top: 82px;
+    }
+    .score-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .lvl-danger { background: var(--risk-soft); color: var(--risk); border: 1px solid #fecaca; }
+    .lvl-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+    .lvl-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #a7f3d0; }
+    .score-big { font-size: 42px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 8px; }
+    .score-big span { font-size: 16px; font-weight: 600; color: var(--muted); }
+    .score-copy { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .score-rec {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    /* Pricing */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .plan {
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .plan.featured {
+      border: 2px solid var(--ink);
+    }
+    .plan-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ok);
+      margin-bottom: 6px;
+    }
+    .plan h3 { font-size: 18px; font-weight: 850; margin-bottom: 6px; }
+    .price { font-size: 36px; font-weight: 900; letter-spacing: -0.04em; margin: 4px 0 8px; }
+    .price span { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .plan-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; font-size: 13.3px; color: #27272a; }
+    .plan li::before { content: "âœ“ "; color: var(--ok); font-weight: 900; }
+    .plan .btn { margin-top: auto; width: 100%; }
+
+    /* Live Proof */
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .proof-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .proof-tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--muted);
+      background: #f4f4f5;
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .proof-card h3 { font-size: 16.5px; font-weight: 850; }
+    .proof-card p { font-size: 13.3px; color: var(--muted); }
+    .proof-link { margin-top: auto; font-size: 13.5px; font-weight: 750; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Brief Builder */
+    .brief-box {
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 740px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 750; color: #27272a; }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field textarea { min-height: 86px; resize: vertical; }
+    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+    footer {
+      padding: 28px 0 44px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 60;
+    }
+    #toast.show { opacity: 1; }
+
+    @media (max-width: 840px) {
+      .guarantee-strip, .audit-shell, .pricing, .proof-grid, .form-grid { grid-template-columns: 1fr; }
+      .score-card { position: static; }
+      .nav-links .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="mark">SF</div>
+        <div>ShipFix <span style="font-weight:500;color:#71717a;font-size:13px;">by Saksham Singla</span></div>
+      </div>
+      <div class="nav-links">
+        <a class="btn btn-line hide-sm" href="#audit">7-Point Risk Check</a>
+        <a class="btn btn-line hide-sm" href="https://github.com/lonebeast007850" target="_blank" rel="noopener">GitHub â†—</a>
+        <a class="btn btn-ink" href="#scope">Book 24h Rescue â†’</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow"><span class="dot"></span> 2 Rescue Slots Open This Week Â· Pay After Staging Verification</div>
+        <h1>I fix what vibe coding can't. Ship secure, bug-free production in 24â€“48h.</h1>
+        <p class="sub">Trapped in an endless Cursor, Lovable, Bolt, Replit, or Antigravity fix loop? I lock down Supabase RLS &amp; exposed API keys, fix broken auth/webhooks, add regression tests so fixes stop breaking other pages, and ship a clean GitHub PR.</p>
+        <div class="cta-row">
+          <a class="btn btn-ink" href="#audit">Run Free 15-Second Launch Risk Check â†’</a>
+          <a class="btn btn-line" href="https://x.com/lonebeast00007" target="_blank" rel="noopener">DM @lonebeast00007 on X â†—</a>
+        </div>
+
+        <div class="guarantee-strip">
+          <div class="g-item">
+            <strong>1. Zero Upfront Risk</strong>
+            <span>Verify the working fix on a live staging preview link before paying a single dollar.</span>
+          </div>
+          <div class="g-item">
+            <strong>2. Anti-Ghosting Daily Updates</strong>
+            <span>Clear GitHub PRs, short Loom walkthroughs, and 100% repo ownership â€” never black-box code.</span>
+          </div>
+          <div class="g-item">
+            <strong>3. 7-Day Zero-Regression Warranty</strong>
+            <span>Automated smoke tests included. If anything we fixed breaks within 7 days, patched free in 24h.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted" id="audit">
+      <div class="wrap">
+        <div class="sec-kicker">Interactive Self-Diagnostic</div>
+        <h2 class="sec-h">Is your AI-built app actually safe to launch?</h2>
+        <p class="sec-p">Over 80% of vibe-coded apps fail at least 3 of these 7 production checks. Tick every item you have already verified in your repo:</p>
+
+        <div class="audit-shell">
+          <div class="check-grid" id="checkGrid">
+            <label class="chk-row">
+              <input type="checkbox" class="risk-chk" data-name="Supabase / Postgres RLS locked" />
+              <div>
+                <div class="chk-t">Database Row-Level Security (RLS) &amp; IDOR locked</div>
+                <div class="chk-d">Tested changing user/record IDs in the URL or querying tables unauthenticated â€” zero cross-user data leaks.</div>
+              </div>
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" class="risk-chk" data-name="Zero secrets in frontend or Git" />
+              <div>
+                <div class="chk-t">Zero API keys or secrets in frontend bundles / Git history</div>
+                <div class="chk-d">No hardcoded OpenAI, Stripe secret, or Supabase service_role keys exposed in client JS or committed .env files.</div>
+              </div>
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" class="risk-chk" data-name="Server-side auth & /admin guards" />
+              <div>
+                <div class="chk-t">Real server-side auth middleware on every route &amp; /admin</div>
+                <div class="chk-d">Backend endpoints enforce session/JWT checks â€” not just hiding buttons in React/UI components.</div>
+              </div>
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" class="risk-chk" data-name="Checkout & webhook validation" />
+              <div>
+                <div class="chk-t">Server-validated checkout, pricing &amp; Stripe/payment webhooks</div>
+                <div class="chk-d">Users cannot tamper with prices, order -1 quantity, replay coupons, or trigger silent 200 OK webhooks.</div>
+              </div>
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" class="risk-chk" data-name="Rate limits & AI spend caps" />
+              <div>
+                <div class="chk-t">Rate limits &amp; API spend caps active on expensive routes</div>
+                <div class="chk-d">Bots cannot spam your AI/email endpoints and rack up a surprise bill overnight.</div>
+              </div>
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" class="risk-chk" data-name="Automated regression smoke tests" />
+              <div>
+                <div class="chk-t">Automated regression tests protecting core user flows</div>
+                <div class="chk-d">Fixing bug A no longer silently breaks login, payments, or data writes elsewhere in the repo.</div>
+              </div>
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" class="risk-chk" data-name="Clean staging + production deploy" />
+              <div>
+                <div class="chk-t">Clean staging &amp; mobile QA (zero console errors on 390px)</div>
+                <div class="chk-d">Tested ugly inputs, double-clicks, error states, and real mobile viewports before going live.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="score-card">
+            <span class="score-badge lvl-danger" id="riskBadge">Critical Launch Risk</span>
+            <div class="score-big" id="riskScore">0<span> / 7 verified</span></div>
+            <p class="score-copy" id="riskCopy">7 high-severity production blind spots remain. Do not send paid traffic or real users until RLS, secrets, and auth routes are locked.</p>
+            <div class="score-rec" id="riskRec"><strong>Recommended:</strong> Full Pre-Launch Production Lock ($299 / 48h) â€” or start with a $99 24h Bug &amp; Security Triage.</div>
+            <a class="btn btn-ink" style="width:100%;" href="#scope" onclick="prefillAuditBrief()">Send Missing Checks for 24h Fix â†’</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">Transparent Flat-Rate Sprints</div>
+        <h2 class="sec-h">Fixed scope. Fast turnaround. Zero agency bloat.</h2>
+        <p class="sec-p">Pay via PayPal, Wise, USDC (Solana), or India UPI â€” only after verifying the working build on a live staging link.</p>
+
+        <div class="pricing">
+          <div class="plan featured">
+            <div class="plan-tag">Fastest Wedge Â· 24h</div>
+            <h3>Bug &amp; Security Triage</h3>
+            <div class="price">$99 <span>flat (or â‚¹8,000)</span></div>
+            <p class="plan-desc">Unblock a broken launch fast and verify our engineering quality with zero risk.</p>
+            <ul>
+              <li>Fix 1â€“2 blocking bugs (auth, API, CORS, webhook, deploy)</li>
+              <li>Run full 7-Point Security &amp; RLS Diagnostic Report</li>
+              <li>Lock fixed paths with automated smoke tests</li>
+              <li>Delivered via clean GitHub PR + live staging preview</li>
+            </ul>
+            <a class="btn btn-ok" href="#scope" onclick="selectPkg('Bug & Security Triage ($99 / 24h)')">Choose $99 Triage</a>
+          </div>
+
+          <div class="plan">
+            <div class="plan-tag">Anti-AI-Slop Â· 48h</div>
+            <h3>Conversion Landing Page</h3>
+            <div class="price">$249 <span>flat (or â‚¹18,000)</span></div>
+            <p class="plan-desc">Replace generic purple-gradient AI templates with a sharp, credible product site.</p>
+            <ul>
+              <li>Editorial mobile-first UI engineered for real trust</li>
+              <li>Interactive live calculator, audit tool, or booking flow</li>
+              <li>Sub-second load + SEO/OpenGraph + zero console errors</li>
+              <li>Clean static/Next.js source + custom domain deploy</li>
+            </ul>
+            <a class="btn btn-ink" href="#scope" onclick="selectPkg('Conversion Landing Page ($249 / 48h)')">Choose $249 Rebuild</a>
+          </div>
+
+          <div class="plan">
+            <div class="plan-tag">Complete Hardening Â· 48â€“72h</div>
+            <h3>Pre-Launch Production Lock</h3>
+            <div class="price">$299 <span>flat (or â‚¹24,000)</span></div>
+            <p class="plan-desc">Take a vibe-coded MVP all the way across the 90% wall into safe production.</p>
+            <ul>
+              <li>Complete 7-Point Security, RLS, Auth &amp; Rate-Limit lock</li>
+              <li>Stripe / payment webhook + error boundary hardening</li>
+              <li>Automated unit + integration regression test suite</li>
+              <li>7-day zero-regression warranty + Loom handoff</li>
+            </ul>
+            <a class="btn btn-line" href="#scope" onclick="selectPkg('Pre-Launch Production Lock ($299 / 48-72h)')">Choose $299 Hardening</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted">
+      <div class="wrap">
+        <div class="sec-kicker">Shipped Engineering Proof</div>
+        <h2 class="sec-h">Live production builds you can inspect right now.</h2>
+        <p class="sec-p">No Dribbble shots or fake case studies â€” click the live production apps and open-source repos below.</p>
+        <div class="proof-grid">
+          <div class="proof-card">
+            <span class="proof-tag">Web App + MV3 Chrome Extension Â· 8/8 Tests</span>
+            <h3>SolClear</h3>
+            <p>Consumer Solana safety engine integrating CoinGecko API v3 + CoinGecko Onchain DEX pool liquidity &amp; honeypot checks, chunked Mainnet RPC, PNG share cards, and Memo Program v2 receipts.</p>
+            <a class="proof-link" href="https://solclear-dupn.onrender.com" target="_blank" rel="noopener">Test Live App â†—</a>
+          </div>
+          <div class="proof-card">
+            <span class="proof-tag">Full-Stack TypeScript SaaS</span>
+            <h3>PaidPing</h3>
+            <p>Automated invoice reminder &amp; follow-up SaaS built in TypeScript/Node.js with clean responsive daylight UX and automated end-to-end browser QA.</p>
+            <a class="proof-link" href="https://paidping.onrender.com" target="_blank" rel="noopener">Test Live App â†—</a>
+          </div>
+          <div class="proof-card">
+            <span class="proof-tag">Local-First MV3 Extension</span>
+            <h3>TabRelic</h3>
+            <p>Zero-tracking Chrome/Edge workspace &amp; tab session manager built for instant state capture and reliable local browser restoration.</p>
+            <a class="proof-link" href="https://tabrelic.onrender.com" target="_blank" rel="noopener">Test Live App â†—</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scope">
+      <div class="wrap">
+        <div class="sec-kicker">Start Today</div>
+        <h2 class="sec-h">Send your 30-second scope brief.</h2>
+        <p class="sec-p">No 45-minute discovery calls. Drop your repo stack &amp; blocker â€” I'll reply with an exact fix plan and 24â€“48h ETA.</p>
+
+        <div class="brief-box">
+          <div class="form-grid">
+            <div class="field">
+              <label for="pkgSel">Sprint Package</label>
+              <select id="pkgSel">
+                <option>Bug &amp; Security Triage ($99 / 24h)</option>
+                <option>Conversion Landing Page ($249 / 48h)</option>
+                <option>Pre-Launch Production Lock ($299 / 48-72h)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stackIn">Built With / Stack</label>
+              <input id="stackIn" type="text" placeholder="e.g., Lovable + Supabase, Cursor + Next.js, Bolt, Node" />
+            </div>
+            <div class="field full">
+              <label for="bugIn">What is broken or needs hardening before launch?</label>
+              <textarea id="bugIn" placeholder="Paste your error message, live URL, or the checks that failed above..."></textarea>
+            </div>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-ink" onclick="copyBrief()">Copy Structured Brief</button>
+            <a class="btn btn-ok" href="https://x.com/lonebeast00007" target="_blank" rel="noopener">DM @lonebeast00007 on X â†—</a>
+            <a class="btn btn-line" href="https://github.com/lonebeast007850" target="_blank" rel="noopener">Inspect GitHub â†—</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div><strong>ShipFix</strong> by Saksham Singla Â· Full-Stack JS / TypeScript / Node.js / Security Hardening / Chrome MV3</div>
+    <div><a href="https://github.com/lonebeast007850" target="_blank" rel="noopener" style="text-decoration:underline;">github.com/lonebeast007850</a> Â· <a href="https://x.com/lonebeast00007" target="_blank" rel="noopener" style="text-decoration:underline;">@lonebeast00007</a></div>
+  </footer>
+
+  <div id="toast">Structured brief copied! Paste straight to @lonebeast00007 on X.</div>
+
+  <script>
+    const checks = Array.from(document.querySelectorAll('.risk-chk'));
+    function updateRisk() {
+      const done = checks.filter((c) => c.checked).length;
+      const missing = checks.length - done;
+      checks.forEach((c) => c.closest('.chk-row')?.classList.toggle('checked', c.checked));
+
+      const scoreEl = document.getElementById('riskScore');
+      const badgeEl = document.getElementById('riskBadge');
+      const copyEl = document.getElementById('riskCopy');
+      const recEl = document.getElementById('riskRec');
+      scoreEl.innerHTML = `${done}<span> / 7 verified</span>`;
+
+      if (done <= 3) {
+        badgeEl.textContent = 'Critical Launch Risk';
+        badgeEl.className = 'score-badge lvl-danger';
+        copyEl.textContent = `${missing} high-severity production blind spots remain. Do not send paid traffic or real users until RLS, secrets, and auth routes are locked.`;
+        recEl.innerHTML = '<strong>Recommended:</strong> Full Pre-Launch Production Lock ($299 / 48h) â€” or start with a $99 24h Bug &amp; Security Triage.';
+      } else if (done <= 5) {
+        badgeEl.textContent = 'Moderate Launch Risk';
+        badgeEl.className = 'score-badge lvl-warn';
+        copyEl.textContent = `Good start, but ${missing} critical gaps can still cause data leaks, silent webhook bugs, or whack-a-mole regressions.`;
+        recEl.innerHTML = '<strong>Recommended:</strong> $99 24h Bug &amp; Security Triage to close the remaining gaps cleanly.';
+      } else {
+        badgeEl.textContent = 'Near Production Ready';
+        badgeEl.className = 'score-badge lvl-ok';
+        copyEl.textContent = missing === 0
+          ? 'Solid engineering hygiene across all 7 checks! Need a fast feature sprint or conversion landing page?'
+          : `Almost ready â€” just 1 remaining item to double-check before pushing traffic.`;
+        recEl.innerHTML = '<strong>Recommended:</strong> $249 Conversion Landing Page Rebuild or $99 final pre-launch sanity check.';
+      }
+    }
+    checks.forEach((c) => c.addEventListener('change', updateRisk));
+    updateRisk();
+
+    function selectPkg(val) {
+      const sel = document.getElementById('pkgSel');
+      if (sel) sel.value = val;
+    }
+
+    function prefillAuditBrief() {
+      const missingNames = checks.filter((c) => !c.checked).map((c) => c.dataset.name);
+      const area = document.getElementById('bugIn');
+      if (area) {
+        area.value = missingNames.length
+          ? `Unverified launch checks (${missingNames.length}/7):\n- ${missingNames.join('\n- ')}`
+          : 'All 7 checks passed â€” looking for a fast conversion landing page or feature sprint.';
+      }
+      if (missingNames.length >= 4) {
+        selectPkg('Pre-Launch Production Lock ($299 / 48-72h)');
+      } else {
+        selectPkg('Bug & Security Triage ($99 / 24h)');
+      }
+    }
+
+    function copyBrief() {
+      const pkg = document.getElementById('pkgSel').value;
+      const stack = document.getElementById('stackIn').value.trim() || 'AI-built / Web App';
+      const issue = document.getElementById('bugIn').value.trim() || 'Need 24h bug & security rescue.';
+      const txt = `ShipFix Brief\nâ€¢ Package: ${pkg}\nâ€¢ Stack: ${stack}\nâ€¢ Scope:\n${issue}`;
+      navigator.clipboard?.writeText(txt);
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+  </script>
+</body>
+</html>
+

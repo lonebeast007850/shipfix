@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: shipfix
+    runtime: static
+    staticPublishPath: .
+    buildCommand: ""
