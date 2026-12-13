@@ -5,6 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Turnkey 3BHK & Villa Interiors in 45 Days | AuraSpace Studio</title>
   <meta name="description" content="Fixed-price luxury home interiors with 45-day guaranteed handover & 10-year warranty. Calculate your instant turnkey home estimate." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:title" content="Turnkey 3BHK & Villa Interiors in 45 Days | AuraSpace Studio" />
+  <meta property="og:description" content="Factory-finished luxury home interiors with locked written BOQ, 45-day penalty-backed handover & 10-year hardware warranty. Get an instant turnkey estimate." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "name": "AuraSpace Turnkey Interiors",
+        "description": "Fixed-price 3BHK and luxury villa turnkey home interiors with 45-day handover and 10-year Hettich/Blum hardware warranty.",
+        "telephone": "+91-9876543210",
+        "areaServed": "Delhi NCR",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "180"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you guarantee no price increases after signing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every material SKU, laminate code, hardware brand, and square-foot measurement is frozen in a written BOQ before factory production starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the payment stages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Milestone-linked payments: 10% booking and 3D design, 40% factory kickoff, 40% factory dispatch, and final 10% after snag-free handover."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you handle full civil, electrical & false ceiling too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — single-point turnkey accountability covering modular kitchens, wardrobes, false ceiling, lighting, painting, paneling, and soft furnishings."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -36,6 +89,17 @@
       line-height: 1.16;
     }
     a { text-decoration: none; color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+    .num, .stat-box strong, .result-box strong, .proj-meta span { font-variant-numeric: tabular-nums; }
+    .ico { width: 18px; height: 18px; flex-shrink: 0; }
+    .ico-sm { width: 15px; height: 15px; flex-shrink: 0; margin-top: 3px; }
+    .star-row { display: inline-flex; gap: 2px; color: #D97706; align-items: center; }
+    .star-row svg { width: 14px; height: 14px; fill: currentColor; }
+    .card-h-ico { display: flex; align-items: center; gap: 8px; }
+    .form-err { font-size: 0.8rem; font-weight: 600; color: #DC2626; margin: 6px 0 10px; min-height: 18px; }
     img { max-width: 100%; display: block; }
 
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -181,7 +245,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
     }
     .opt-btn:hover { border-color: var(--brass); background: var(--brass-soft); }
     .opt-btn small { font-size: 0.78rem; color: var(--muted); font-weight: 500; white-space: nowrap; flex-shrink: 0; }
@@ -349,6 +413,9 @@
       .hero { padding: 24px 0 40px; }
       section { padding: 42px 0; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
@@ -369,15 +436,15 @@
       <div class="container hero-grid">
         <div>
           <div class="trust-pill">
-            <span class="stars">★★★★★</span>
-            <span>4.9/5 Rating · 180+ Luxury Homes Handed Over</span>
+            <span class="star-row" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+            <span class="num">4.9/5 Rating · 180+ Luxury Homes Handed Over</span>
           </div>
           <h1>Bespoke 3BHK &amp; Villa Interiors Delivered in <span>45 Days</span> — Fixed Price, Zero Hidden Costs</h1>
           <p class="hero-sub">
             Factory-finished German hardware, Italian-inspired finishes, and a written penalty-backed handover date. Get an instant itemized estimate in 30 seconds before speaking with our Principal Designer.
           </p>
           <div class="hero-img-wrap">
-            <img src="../../assets/interior-hero.jpg" alt="AuraSpace luxury warm-minimalist living room" />
+            <img src="../../assets/interior-hero.jpg" alt="AuraSpace luxury warm-minimalist living room" width="960" height="540" fetchpriority="high" decoding="async" />
           </div>
           <div class="stats-strip">
             <div class="stat-box"><strong>45 Days</strong><span>Penalty-Backed Handover</span></div>
@@ -390,7 +457,7 @@
         <div class="quiz-card" id="calculator">
           <div class="quiz-top">
             <span>Instant Turnkey Estimator</span>
-            <span id="stepText">Step 1 of 4</span>
+            <span id="stepText" class="num" aria-live="polite">Step 1 of 4</span>
           </div>
           <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
 
@@ -430,7 +497,7 @@
           <div class="q-step" data-step="4">
             <h2>Unlock Your Itemized Estimate</h2>
             <p class="quiz-hint">Receive your ballpark BOQ + book a free 3D floorplan walkthrough on WhatsApp.</p>
-            <form id="interiorForm">
+            <form id="interiorForm" novalidate>
               <div class="field">
                 <label for="hName">Your Name</label>
                 <input id="hName" type="text" required placeholder="e.g., Rohan Malhotra" />
@@ -439,13 +506,14 @@
                 <label for="hCity">Project / Society Name &amp; City</label>
                 <input id="hCity" type="text" required placeholder="e.g., DLF Crest, Gurgaon" />
               </div>
+              <div id="intErr" class="form-err" role="alert" aria-live="polite"></div>
               <button type="submit" class="btn-submit">Show Estimate &amp; Book Free 3D Call →</button>
             </form>
             <button class="back-btn" onclick="setStep(3)">← Back</button>
           </div>
 
           <div class="q-step" data-step="5">
-            <div class="result-box">
+            <div class="result-box" aria-live="polite">
               <span style="font-size:0.76rem;font-weight:700;text-transform:uppercase;color:#A67B37;">Estimated Turnkey Range</span>
               <strong id="outRange">₹14L – ₹24L</strong>
               <span id="outMeta" style="font-size:0.84rem;color:#5C554E;"></span>
@@ -467,19 +535,19 @@
         </div>
         <div class="two-col">
           <div class="card">
-            <h3>❌ Local Carpenters &amp; Unorganized Vendors</h3>
+            <h3 class="card-h-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Local Carpenters &amp; Unorganized Vendors</h3>
             <ul class="list">
-              <li><span>•</span><span>"2 months" turns into 6 months of daily site chasing.</span></li>
-              <li><span>•</span><span>Final bill jumps 30–40% midway through execution.</span></li>
-              <li><span>•</span><span>Manual site pasting peels, bubbles, and lacks warranty.</span></li>
+              <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#A8A29E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>"2 months" turns into 6 months of daily site chasing.</span></li>
+              <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#A8A29E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Final bill jumps 30–40% midway through execution.</span></li>
+              <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#A8A29E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Manual site pasting peels, bubbles, and lacks warranty.</span></li>
             </ul>
           </div>
           <div class="card featured">
-            <h3>✅ AuraSpace Factory-Finish Studio</h3>
+            <h3 class="card-h-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> AuraSpace Factory-Finish Studio</h3>
             <ul class="list">
-              <li><span>✓</span><span>Penalty-backed 45-day handover timeline in your contract.</span></li>
-              <li><span>✓</span><span>Line-by-line locked BOQ — zero hidden escalation charges.</span></li>
-              <li><span>✓</span><span>Precision German CNC edge-banding + 10-year hardware warranty.</span></li>
+              <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Penalty-backed 45-day handover timeline in your contract.</span></li>
+              <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Line-by-line locked BOQ — zero hidden escalation charges.</span></li>
+              <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Precision German CNC edge-banding + 10-year hardware warranty.</span></li>
             </ul>
           </div>
         </div>
@@ -494,19 +562,19 @@
         </div>
         <div class="three-col">
           <div class="card">
-            <div class="stars">★★★★★</div>
+            <div class="star-row" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
             <h3 style="margin-top:8px;">3 BHK — Prestige Lakeside</h3>
             <div class="proj-meta"><span>1,850 sq.ft</span><span>43 Days</span><span>₹19.4L Turnkey</span></div>
             <p>"Exact 3D renders came to life down to the brass profiles. Handed over 2 days before our Griha Pravesh date."</p>
           </div>
           <div class="card">
-            <div class="stars">★★★★★</div>
+            <div class="star-row" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
             <h3 style="margin-top:8px;">4 BHK — DLF Privana</h3>
             <div class="proj-meta"><span>2,700 sq.ft</span><span>48 Days</span><span>₹34L Luxe</span></div>
             <p>"Living abroad, we needed a team we didn't have to babysit. Weekly video walkthroughs and zero budget surprises."</p>
           </div>
           <div class="card">
-            <div class="stars">★★★★★</div>
+            <div class="star-row" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
             <h3 style="margin-top:8px;">Duplex Villa — Jubilee Hills</h3>
             <div class="proj-meta"><span>3,600 sq.ft</span><span>55 Days</span><span>₹48L Bespoke</span></div>
             <p>"The fluted walnut wall and German kitchen hardware look straight out of an architecture magazine."</p>
@@ -566,7 +634,7 @@
   </main>
 
   <footer>
-    Demo Funnel Built by <a href="/" style="text-decoration:underline;font-weight:600;">ShipFix</a> · <a href="https://web-bytes.in" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;">Web Bytes Technologies</a> (DLF Cyber City, Gurugram)
+    Demo Funnel Built by <a href="/" style="text-decoration:underline;font-weight:600;">ShipFix by Web Bytes Technologies</a> (DLF Cyber City, Gurugram)
   </footer>
 
   <div class="mobile-bar">
@@ -588,7 +656,7 @@
       document.querySelectorAll('.q-step').forEach(el => el.classList.remove('active'));
       document.querySelector(`.q-step[data-step="${step}"]`).classList.add('active');
       document.getElementById('barFill').style.width = (step >= 5 ? 100 : step * 25) + '%';
-      document.getElementById('stepText').textContent = step >= 5 ? 'Estimate Ready ✓' : `Step ${step} of 4`;
+      document.getElementById('stepText').textContent = step >= 5 ? 'Estimate Ready' : `Step ${step} of 4`;
     }
 
     function selectOpt(step, val, extra) {
@@ -599,8 +667,20 @@
 
     document.getElementById('interiorForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      const errEl = document.getElementById('intErr');
       const name = document.getElementById('hName').value.trim();
       const city = document.getElementById('hCity').value.trim();
+      if (name.length < 2) {
+        errEl.textContent = 'Please enter your name so our architect can prepare your BOQ.';
+        document.getElementById('hName').focus();
+        return;
+      }
+      if (city.length < 2) {
+        errEl.textContent = 'Please enter your society or city name.';
+        document.getElementById('hCity').focus();
+        return;
+      }
+      errEl.textContent = '';
 
       if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: info.home });
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'interior_estimator' });

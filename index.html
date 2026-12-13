@@ -10,6 +10,64 @@
   <meta property="og:description" content="Lock down Supabase RLS, exposed API keys, auth & Stripe webhooks, and ship bug-free production in 24–48h. Pay after staging proof." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "ShipFix by Web Bytes Technologies",
+        "url": "https://shipfix-1l6n.onrender.com/",
+        "description": "24-48h production rescue, 7-point security hardening for AI-built apps, and sub-second conversion landing pages by Web Bytes Technologies.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "DLF Cyber City",
+          "addressLocality": "Gurugram",
+          "addressRegion": "HR",
+          "addressCountry": "IN"
+        },
+        "areaServed": ["IN", "AU", "NZ", "GB", "IE", "CA", "SG", "US"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does pay-after-staging verification work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For 24h Bug & Security Triage sprints, you inspect the working fix on a live staging preview link first. For full LeadSite 48 or Production Lock projects, we work on a 1-page SOW with 50% advance and 50% balance only after live staging approval."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which payment methods are accepted globally and in India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Global clients pay via Wise, Skydo (USD/GBP/EUR bank transfer with compliant invoice), or USDC on Solana. Indian clients pay via UPI or Company Bank Transfer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I keep 100% ownership of my GitHub repo and domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every fix and build is delivered as clean source code via GitHub PR or full repo transfer with zero vendor lock-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a bug we fixed breaks again after launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every rescue sprint includes automated regression smoke tests plus a 7-day zero-regression warranty — anything we fixed is patched free within 24 hours."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #ffffff;
@@ -28,13 +86,20 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--ok);
+      outline-offset: 2px;
+    }
+    .num, .score-big, .price { font-variant-numeric: tabular-nums; }
+    .ico-chk { width: 15px; height: 15px; flex-shrink: 0; color: var(--ok); margin-top: 3px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
 
     header {
       border-bottom: 1px solid var(--line);
@@ -240,9 +305,33 @@
     .price { font-size: 36px; font-weight: 900; letter-spacing: -0.04em; margin: 4px 0 8px; }
     .price span { font-size: 13.5px; font-weight: 600; color: var(--muted); }
     .plan-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; font-size: 13.3px; color: #27272a; }
-    .plan li::before { content: "✓ "; color: var(--ok); font-weight: 900; }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; font-size: 13.5px; color: #27272a; }
+    .plan li { display: flex; align-items: flex-start; gap: 8px; }
     .plan .btn { margin-top: auto; width: 100%; }
+
+    /* Objection-Killing FAQ */
+    .faq-list { display: grid; gap: 10px; max-width: 780px; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .faq-item summary {
+      font-size: 15px;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; font-size: 19px; color: var(--ok); font-weight: 600; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .field-err { font-size: 12.5px; font-weight: 600; color: var(--risk); margin-top: 8px; min-height: 18px; }
 
     /* Live Proof */
     .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -335,6 +424,9 @@
       .score-card { position: static; }
       .nav-links .hide-sm { display: none; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
@@ -342,7 +434,7 @@
     <div class="wrap nav">
       <div class="brand">
         <div class="mark">SF</div>
-        <div>ShipFix <span style="font-weight:500;color:#71717a;font-size:13px;">by <a href="https://web-bytes.in" target="_blank" rel="noopener" style="text-decoration:underline;color:#27272a;">Web Bytes Technologies</a></span></div>
+        <div>ShipFix <span style="font-weight:500;color:#71717a;font-size:13px;">by <strong style="color:#27272a;">Web Bytes Technologies</strong></span></div>
       </div>
       <div class="nav-links">
         <a class="btn btn-line hide-sm" href="#audit">7-Point Risk Check</a>
@@ -439,7 +531,7 @@
             </label>
           </div>
 
-          <div class="score-card">
+          <div class="score-card" aria-live="polite">
             <span class="score-badge lvl-danger" id="riskBadge">Critical Launch Risk</span>
             <div class="score-big" id="riskScore">0<span> / 7 verified</span></div>
             <p class="score-copy" id="riskCopy">7 high-severity production blind spots remain. Do not send paid traffic or real users until RLS, secrets, and auth routes are locked.</p>
@@ -459,42 +551,42 @@
         <div class="pricing">
           <div class="plan featured">
             <div class="plan-tag">Fastest Wedge · 24h</div>
-            <h3>Bug &amp; Security Triage</h3>
-            <div class="price">$99 <span>flat (or ₹8,000)</span></div>
+            <h3>ShipFix Triage</h3>
+            <div class="price">$99 <span>flat (or ₹8,000 India)</span></div>
             <p class="plan-desc">Unblock a broken launch fast and verify our engineering quality with zero risk.</p>
             <ul>
-              <li>Fix 1–2 blocking bugs (auth, API, CORS, webhook, deploy)</li>
-              <li>Run full 7-Point Security &amp; RLS Diagnostic Report</li>
-              <li>Lock fixed paths with automated smoke tests</li>
-              <li>Delivered via clean GitHub PR + live staging preview</li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Fix 1–2 blocking bugs (auth, API, CORS, webhook, deploy)</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Run full 7-Point Security &amp; RLS Diagnostic Report</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Lock fixed paths with automated smoke tests</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Delivered via clean GitHub PR + live staging preview</span></li>
             </ul>
-            <a class="btn btn-ok" href="#scope" onclick="selectPkg('Bug & Security Triage ($99 / 24h)')">Choose $99 Triage</a>
+            <a class="btn btn-ok" href="#scope" onclick="selectPkg('ShipFix Triage ($99 / 24h)')">Choose $99 Triage</a>
           </div>
 
           <div class="plan">
-            <div class="plan-tag">Anti-AI-Slop · 48h</div>
-            <h3>Conversion Landing Page</h3>
-            <div class="price">$249 <span>flat (or ₹18,000)</span></div>
-            <p class="plan-desc">Replace generic purple-gradient AI templates with a sharp, credible product site.</p>
+            <div class="plan-tag">Anti-AI-Slop · 48–72h</div>
+            <h3>LeadSite 48 Landing Page</h3>
+            <div class="price">$450 <span>flat (or ₹15,000 India)</span></div>
+            <p class="plan-desc">Replace generic AI templates with a sub-second conversion funnel built for real trust.</p>
             <ul>
-              <li>Editorial mobile-first UI engineered for real trust</li>
-              <li>Interactive live calculator, audit tool, or WhatsApp booking flow</li>
-              <li>Sub-second load + Meta Pixel / GA4 / SEO hooks + zero console errors</li>
-              <li>Clean static/Next.js source + deploy (<a href="/demos/dental-clinic/" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Dental ↗</a> · <a href="/demos/interior-design/" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Interiors ↗</a>)</li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Mobile-first &lt;30 KB site engineered for sub-1.5s LCP</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Interactive quote calculator + 1-tap WhatsApp booking flow</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>LocalBusiness + FAQPage JSON-LD SEO &amp; Pixel/GA4 hooks</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Live demos: <a href="/demos/dental-clinic/" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Dental ↗</a> · <a href="/demos/interior-design/" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Interiors ↗</a></span></li>
             </ul>
-            <a class="btn btn-ink" href="#scope" onclick="selectPkg('Conversion Landing Page ($249 / 48h)')">Choose $249 Rebuild</a>
+            <a class="btn btn-ink" href="#scope" onclick="selectPkg('LeadSite 48 Landing Page ($450 / 48-72h)')">Choose LeadSite 48</a>
           </div>
 
           <div class="plan">
             <div class="plan-tag">Complete Hardening · 48–72h</div>
             <h3>Pre-Launch Production Lock</h3>
-            <div class="price">$299 <span>flat (or ₹24,000)</span></div>
+            <div class="price">$299 <span>flat (or ₹24,000 India)</span></div>
             <p class="plan-desc">Take a vibe-coded MVP all the way across the 90% wall into safe production.</p>
             <ul>
-              <li>Complete 7-Point Security, RLS, Auth &amp; Rate-Limit lock</li>
-              <li>Stripe / payment webhook + error boundary hardening</li>
-              <li>Automated unit + integration regression test suite</li>
-              <li>7-day zero-regression warranty + Loom handoff</li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Complete 7-Point Security, RLS, Auth &amp; Rate-Limit lock</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Stripe / Razorpay webhook + error boundary hardening</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Automated unit + integration regression test suite</span></li>
+              <li><svg class="ico-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>7-day zero-regression warranty + Loom handoff</span></li>
             </ul>
             <a class="btn btn-line" href="#scope" onclick="selectPkg('Pre-Launch Production Lock ($299 / 48-72h)')">Choose $299 Hardening</a>
           </div>
@@ -530,7 +622,7 @@
 
         <div class="demo-proof-grid">
           <div class="demo-proof-card">
-            <img class="demo-proof-img" src="/assets/dental-hero.jpg" alt="Lumina Dental Implants conversion funnel demo" loading="lazy" />
+            <img class="demo-proof-img" src="/assets/dental-hero.jpg" alt="Lumina Dental Implants conversion funnel demo" width="960" height="540" loading="lazy" decoding="async" />
             <div class="demo-proof-body">
               <span class="proof-tag">Live Conversion Funnel Demo · Healthcare Ads</span>
               <h3>Lumina Dental &amp; Implant Studio</h3>
@@ -539,7 +631,7 @@
             </div>
           </div>
           <div class="demo-proof-card">
-            <img class="demo-proof-img" src="/assets/interior-hero.jpg" alt="AuraSpace Luxury Turnkey Interiors conversion funnel demo" loading="lazy" />
+            <img class="demo-proof-img" src="/assets/interior-hero.jpg" alt="AuraSpace Luxury Turnkey Interiors conversion funnel demo" width="960" height="540" loading="lazy" decoding="async" />
             <div class="demo-proof-body">
               <span class="proof-tag">Live Conversion Funnel Demo · High-Ticket Interiors</span>
               <h3>AuraSpace Turnkey Interiors</h3>
@@ -551,7 +643,33 @@
       </div>
     </section>
 
-    <section class="section" id="scope">
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="sec-kicker">Straight Answers</div>
+        <h2 class="sec-h">Common questions before kicking off.</h2>
+        <p class="sec-p">Zero agency ambiguity — scope, staging proof, ownership, and payment terms are written on a 1-page SOW.</p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does pay-after-staging verification work?</summary>
+            <p>For 24h ShipFix Triage sprints, you inspect the working fix on a live staging preview first. For LeadSite 48 or full Production Lock projects, we work on a 1-page SOW: 50% advance to start, staging approval on our link, and 50% balance only before domain/code handoff.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which payment rails do you accept globally and in India?</summary>
+            <p>Global clients pay via Wise, Skydo (USD/GBP/EUR local bank transfer with compliant invoice), or USDC on Solana. Indian businesses pay via UPI or Company Bank Transfer.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I keep 100% ownership of my repo and domain?</summary>
+            <p>Yes — every rescue and build is delivered as clean source code via GitHub PR or direct repository transfer, with zero vendor lock-in.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if a bug you fixed breaks again after launch?</summary>
+            <p>Every sprint includes automated regression smoke tests plus a 7-day zero-regression warranty — anything we fixed is patched free within 24 hours.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted" id="scope">
       <div class="wrap">
         <div class="sec-kicker">Start Today</div>
         <h2 class="sec-h">Send your 30-second scope brief.</h2>
@@ -562,8 +680,8 @@
             <div class="field">
               <label for="pkgSel">Sprint Package</label>
               <select id="pkgSel">
-                <option>Bug &amp; Security Triage ($99 / 24h)</option>
-                <option>Conversion Landing Page ($249 / 48h)</option>
+                <option>ShipFix Triage ($99 / 24h)</option>
+                <option>LeadSite 48 Landing Page ($450 / 48-72h)</option>
                 <option>Pre-Launch Production Lock ($299 / 48-72h)</option>
               </select>
             </div>
@@ -576,6 +694,7 @@
               <textarea id="bugIn" placeholder="Paste your error message, live URL, or the checks that failed above..."></textarea>
             </div>
           </div>
+          <div class="field-err" id="briefErr" role="alert" aria-live="polite"></div>
           <div class="actions-row">
             <button type="button" class="btn btn-ink" onclick="copyBrief()">Copy Structured Brief</button>
             <a class="btn btn-ok" href="https://x.com/lonebeast00007" target="_blank" rel="noopener">DM @lonebeast00007 on X ↗</a>
@@ -587,11 +706,11 @@
   </main>
 
   <footer class="wrap">
-    <div><strong>ShipFix</strong> by <a href="https://web-bytes.in" target="_blank" rel="noopener" style="text-decoration:underline;"><strong>Web Bytes Technologies</strong></a> (DLF Cyber City, Gurugram) · Full-Stack JS / TypeScript / Node.js / Security Hardening</div>
-    <div><a href="https://web-bytes.in" target="_blank" rel="noopener" style="text-decoration:underline;">web-bytes.in</a> · <a href="https://github.com/lonebeast007850" target="_blank" rel="noopener" style="text-decoration:underline;">github.com/lonebeast007850</a> · <a href="https://x.com/lonebeast00007" target="_blank" rel="noopener" style="text-decoration:underline;">@lonebeast00007</a></div>
+    <div><strong>ShipFix</strong> by <strong>Web Bytes Technologies</strong> (DLF Cyber City, Gurugram) · Full-Stack JS / TypeScript / Node.js / Security Hardening</div>
+    <div><a href="https://github.com/lonebeast007850" target="_blank" rel="noopener" style="text-decoration:underline;">github.com/lonebeast007850</a> · <a href="https://x.com/lonebeast00007" target="_blank" rel="noopener" style="text-decoration:underline;">@lonebeast00007</a> · <a href="#scope" style="text-decoration:underline;">Book 24h Rescue</a></div>
   </footer>
 
-  <div id="toast">Structured brief copied! Paste straight to @lonebeast00007 on X.</div>
+  <div id="toast" role="status" aria-live="polite">Structured brief copied! Paste straight to @lonebeast00007 on X.</div>
 
   <script>
     const checks = Array.from(document.querySelectorAll('.risk-chk'));
@@ -622,7 +741,7 @@
         copyEl.textContent = missing === 0
           ? 'Solid engineering hygiene across all 7 checks! Need a fast feature sprint or conversion landing page?'
           : `Almost ready — just 1 remaining item to double-check before pushing traffic.`;
-        recEl.innerHTML = '<strong>Recommended:</strong> $249 Conversion Landing Page Rebuild or $99 final pre-launch sanity check.';
+        recEl.innerHTML = '<strong>Recommended:</strong> LeadSite 48 Conversion Landing Page ($450 / ₹15,000) or $99 final pre-launch sanity check.';
       }
     }
     checks.forEach((c) => c.addEventListener('change', updateRisk));
@@ -644,15 +763,22 @@
       if (missingNames.length >= 4) {
         selectPkg('Pre-Launch Production Lock ($299 / 48-72h)');
       } else {
-        selectPkg('Bug & Security Triage ($99 / 24h)');
+        selectPkg('ShipFix Triage ($99 / 24h)');
       }
     }
 
     function copyBrief() {
+      const errEl = document.getElementById('briefErr');
       const pkg = document.getElementById('pkgSel').value;
-      const stack = document.getElementById('stackIn').value.trim() || 'AI-built / Web App';
-      const issue = document.getElementById('bugIn').value.trim() || 'Need 24h bug & security rescue.';
-      const txt = `ShipFix Brief\n• Package: ${pkg}\n• Stack: ${stack}\n• Scope:\n${issue}`;
+      const stack = document.getElementById('stackIn').value.trim();
+      const issue = document.getElementById('bugIn').value.trim();
+      if (!stack && !issue) {
+        errEl.textContent = 'Add your stack or paste the blocker first so we can send an exact ETA.';
+        document.getElementById('stackIn').focus();
+        return;
+      }
+      errEl.textContent = '';
+      const txt = `ShipFix Brief\n• Package: ${pkg}\n• Stack: ${stack || 'AI-built / Web App'}\n• Scope:\n${issue || 'Need 24h bug & security rescue.'}`;
       navigator.clipboard?.writeText(txt);
       const t = document.getElementById('toast');
       t.classList.add('show');
