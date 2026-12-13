@@ -18,7 +18,6 @@
         "@type": "Dentist",
         "name": "Lumina Dental & Implant Studio",
         "description": "3D Swiss-guided painless dental implants with 15-year warranty and 0% EMI.",
-        "telephone": "+91-9876543210",
         "areaServed": "Delhi NCR",
         "aggregateRating": {
           "@type": "AggregateRating",
@@ -102,6 +101,52 @@
     .star-row svg { width: 14px; height: 14px; fill: currentColor; }
     .card-h-ico { display: flex; align-items: center; gap: 8px; }
     .form-err { font-size: 0.8rem; font-weight: 600; color: #DC2626; margin: 6px 0 10px; min-height: 18px; }
+    .wa-preview {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: #14532D;
+    }
+    .wa-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #15803D;
+      margin-bottom: 6px;
+    }
+    .wa-preview pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      line-height: 1.45;
+      color: #0F172A;
+      background: #FFFFFF;
+      border: 1px solid #DCFCE7;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 0;
+    }
+    .demo-actions { display: grid; gap: 8px; }
+    .btn-ghost-dark {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn-ghost-dark:hover { border-color: var(--teal); color: var(--teal); }
     img { max-width: 100%; display: block; }
 
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -568,8 +613,18 @@
               <strong id="finalRange">₹24,000 – ₹38,000</strong>
               <span id="finalSummary" style="font-size:0.84rem;color:#334155;"></span>
             </div>
-            <a id="waConfirmBtn" href="#" target="_blank" rel="noopener" class="btn-submit">Confirm Free Slot on WhatsApp →</a>
-            <p class="quiz-foot">Our implant coordinator replies in under 5 minutes (9 AM – 8 PM).</p>
+            <div class="wa-preview">
+              <div class="wa-preview-head">
+                <span>Live WhatsApp Lead Payload Preview</span>
+                <span class="num" id="refTag">Ref: WB-DEMO</span>
+              </div>
+              <pre id="waPreviewText"></pre>
+            </div>
+            <div class="demo-actions">
+              <button type="button" id="copyLeadBtn" class="btn-submit" onclick="copyLeadPayload()">Copy Sample WhatsApp Lead Payload</button>
+              <a href="/#scope" class="btn-ghost-dark">Want This Live on Your Clinic Domain in 48h? →</a>
+            </div>
+            <p class="quiz-foot">On your live clinic site, tapping above opens your real WhatsApp directly with UTM/ad attribution attached.</p>
           </div>
 
           <p class="quiz-foot">100% Private · Zero Spam · Direct Clinic Booking (No Middlemen)</p>
@@ -681,17 +736,16 @@
   </main>
 
   <footer>
-    Demo Funnel Built by <a href="/" style="text-decoration:underline;font-weight:600;">ShipFix by Web Bytes Technologies</a> (DLF Cyber City, Gurugram)
+    Interactive Conversion Demo by <a href="/" style="text-decoration:underline;font-weight:600;">ShipFix by Web Bytes Technologies</a> (DLF Cyber City, Gurugram) · Live client builds auto-adapt to <strong>AU AHPRA</strong>, <strong>UK GDC/ASA</strong>, and <strong>India NMC/DMR</strong> advertising rules.
   </footer>
 
   <div class="mobile-bar">
-    <a href="tel:+919876543210" class="mb-call">Call Clinic</a>
-    <a href="#estimator" class="mb-wa">Free 3D Scan &amp; Cost →</a>
+    <a href="#estimator" class="mb-call">Check Estimate</a>
+    <a href="/#scope" class="mb-wa">Build This in 48h →</a>
   </div>
 
   <script>
-    const CLINIC_WHATSAPP = "919876543210";
-    const state = { need: "", range: "", timeline: "", payment: "" };
+    const state = { need: "", range: "", timeline: "", payment: "", lastMsg: "" };
 
     function goStep(step) {
       document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
@@ -705,6 +759,15 @@
       if (step === 1) { state.need = value; state.range = range; goStep(2); }
       else if (step === 2) { state.timeline = value; goStep(3); }
       else if (step === 3) { state.payment = value; goStep(4); }
+    }
+
+    function copyLeadPayload() {
+      if (!state.lastMsg) return;
+      navigator.clipboard?.writeText(state.lastMsg);
+      const btn = document.getElementById('copyLeadBtn');
+      const orig = btn.textContent;
+      btn.textContent = 'Copied! This lands straight in your clinic WhatsApp';
+      setTimeout(() => { btn.textContent = orig; }, 2400);
     }
 
     document.getElementById('leadForm').addEventListener('submit', function(e) {
@@ -724,15 +787,18 @@
       }
       errEl.textContent = '';
 
-      // Clean conversion tracking hooks (Meta Pixel + GA4 ready)
-      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: state.need });
+      // Clean conversion tracking hooks (Meta Health-sanitized CAPI + GA4 ready)
+      const refCode = 'WB-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      if (typeof fbq === 'function') fbq('track', 'Lead', {}, { eventID: 'lead_' + refCode });
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'implant_estimator' });
 
       document.getElementById('finalRange').textContent = state.range || 'Free 3D Consultation';
       document.getElementById('finalSummary').textContent = `${state.need} · ${state.timeline} · ${state.payment}`;
+      document.getElementById('refTag').textContent = `Ref: ${refCode}`;
 
-      const msg = `Hi Lumina Dental! I completed the Implant Cost Estimator:\n• Name: ${name}\n• Phone: ${phone}\n• Need: ${state.need}\n• Timeline: ${state.timeline}\n• Preference: ${state.payment}\nPlease confirm my Free 3D CBCT Consultation slot.`;
-      document.getElementById('waConfirmBtn').href = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      const msg = `Hi Clinic Team! I completed the Implant Cost Estimator:\n• Name: ${name}\n• Phone: ${phone}\n• Need: ${state.need}\n• Timeline: ${state.timeline}\n• Preference: ${state.payment}\nPlease confirm my Free 3D Consultation slot. [Ref: ${refCode}]`;
+      state.lastMsg = msg;
+      document.getElementById('waPreviewText').textContent = msg;
       goStep(5);
     });
   </script>
