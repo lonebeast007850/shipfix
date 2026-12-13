@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painless Permanent Dental Implants in 48 Hours | Lumina Dental Studio</title>
+  <meta name="description" content="German & Swiss 3D-Guided Dental Implants with 15-Year Warranty and 0% EMI. Check your instant implant estimate and book a free 3D consultation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --white: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --teal: #0B4F4A;
+      --teal-dark: #073935;
+      --teal-soft: #E6F4F1;
+      --gold: #C69C53;
+      --border: #E2E8F0;
+      --wa: #16A34A;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Zero-Leak Topbar (No Distracting Nav Links) */
+    .topbar {
+      background: var(--teal);
+      color: #ECFDF5;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+    }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding: 10px 0;
+      gap: 10px;
+    }
+    .clinic-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--teal);
+      min-width: 0;
+    }
+    .clinic-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-cta:hover { background: var(--teal-dark); }
+
+    /* Hero */
+    .hero { padding: 40px 0 56px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .stars { color: #F59E0B; letter-spacing: 1px; }
+    .hero h1 {
+      font-size: clamp(1.95rem, 4vw, 3rem);
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--teal); }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+    .hero-photo-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+    .hero-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .trust-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .trust-item strong { display: block; font-size: 1.05rem; color: var(--teal); }
+    .trust-item span { font-size: 0.76rem; color: var(--muted); }
+
+    /* Interactive 4-Step Qualifier Card */
+    .quiz-card {
+      background: var(--white);
+      border: 2px solid var(--teal);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(11, 79, 74, 0.12);
+    }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--teal-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--teal);
+      transition: width 0.25s ease;
+    }
+    .quiz-card h2 { font-size: 1.28rem; margin-bottom: 6px; }
+    .quiz-card .quiz-hint { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; }
+    .opt-grid { display: grid; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+    .opt-btn small { font-weight: 500; color: var(--muted); font-size: 0.78rem; white-space: nowrap; flex-shrink: 0; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .field input:focus { outline: none; border-color: var(--teal); }
+    .btn-submit {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--wa);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-submit:hover { background: #15803D; }
+    .back-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .estimate-result {
+      background: var(--teal-soft);
+      border: 1px solid rgba(11, 79, 74, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .estimate-result strong { display: block; font-size: 1.35rem; color: var(--teal); margin: 4px 0; }
+    .quiz-foot {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .alt-bg { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { text-align: center; max-width: 660px; margin: 0 auto 34px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Compare */
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card.highlight { border: 2px solid var(--teal); background: #F4FBF9; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 14px; }
+    .check-list { list-style: none; display: grid; gap: 11px; font-size: 0.92rem; color: var(--muted); }
+    .check-list li { display: flex; gap: 10px; align-items: flex-start; }
+
+    /* Proof & Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .review-card p { font-size: 0.91rem; color: var(--muted); margin: 10px 0 14px; }
+    .reviewer { font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+    .reviewer span { display: block; font-weight: 500; color: var(--muted); font-size: 0.78rem; }
+
+    /* 3-Step Process */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step-badge {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card p { font-size: 0.91rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq-wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    summary {
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::after { content: "+"; font-size: 1.25rem; color: var(--teal); }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 0.91rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: none;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .mb-call { background: var(--teal-soft); color: var(--teal); }
+    .mb-wa { background: var(--wa); color: #fff; }
+
+    @media (min-width: 881px) {
+      body { padding-bottom: 0; }
+      .mobile-bar { display: none !important; }
+    }
+    @media (max-width: 880px) {
+      .hero-grid, .compare-grid, .reviews-grid, .steps-grid { grid-template-columns: 1fr; }
+      .clinic-brand { font-size: 0.9rem; }
+      .header-cta { padding: 8px 12px; font-size: 0.8rem; }
+      .mobile-bar { display: flex; }
+      .mobile-bar a { white-space: nowrap; font-size: 0.84rem; }
+      .hero { padding: 24px 0 40px; }
+      section { padding: 42px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Limited Offer: Free 3D CBCT Implant Scan + Treatment Plan (Worth ₹2,500) — Only 9 Slots Left This Week</div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="clinic-brand">
+        <span class="clinic-mark">L</span>
+        <span>Lumina Dental &amp; Implant Studio</span>
+      </div>
+      <a href="#estimator" class="header-cta">Check Cost &amp; Book →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="rating-pill">
+            <span class="stars">★★★★★</span>
+            <span>4.9/5 Google Rating · 420+ Implant Patients</span>
+          </div>
+          <h1>Permanent, Painless <span>Dental Implants</span> in 48 Hours — Backed by a 15-Year Warranty</h1>
+          <p class="hero-sub">
+            Skip months of waiting and painful stitches. Our MDS Prosthodontists use 3D Swiss-guided keyhole technology so you walk out smiling with natural, permanent teeth — with <strong>0% EMI options</strong>.
+          </p>
+          <div class="hero-photo-wrap">
+            <img src="../../assets/dental-hero.jpg" alt="Lumina Dental modern consultation suite" />
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><strong>12+ Years</strong><span>MDS Specialists</span></div>
+            <div class="trust-item"><strong>15-Yr Warranty</strong><span>Swiss / German Implants</span></div>
+            <div class="trust-item"><strong>0% EMI</strong><span>Easy Monthly Plans</span></div>
+          </div>
+        </div>
+
+        <!-- 4-Step Qualification Card -->
+        <div class="quiz-card" id="estimator">
+          <div class="quiz-top">
+            <span>Instant Implant Estimator</span>
+            <span id="stepLabel">Step 1 of 4</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+          <div class="quiz-step active" data-step="1">
+            <h2>How many teeth need replacement?</h2>
+            <p class="quiz-hint">Select an option to see your estimated range &amp; EMI plan.</p>
+            <div class="opt-grid">
+              <button class="opt-btn" onclick="pick(1, 'Single Missing Tooth', '₹24,000 – ₹38,000')">
+                <span>Single Missing Tooth</span><small>Most common →</small>
+              </button>
+              <button class="opt-btn" onclick="pick(1, '2–4 Missing Teeth', '₹55,000 – ₹1,20,000')">
+                <span>2–4 Missing Teeth</span><small>Bridge / Multiple →</small>
+              </button>
+              <button class="opt-btn" onclick="pick(1, 'Full Arch / All-on-4', '₹1,45,000 – ₹2,40,000')">
+                <span>Full Arch / All-on-4 Fixed Teeth</span><small>Permanent set →</small>
+              </button>
+              <button class="opt-btn" onclick="pick(1, 'Not Sure — Need Doctor Advice', 'Free 3D Scan Eval')">
+                <span>Not Sure — Need Doctor Evaluation</span><small>Free CBCT →</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-step" data-step="2">
+            <h2>When would you like to get evaluated?</h2>
+            <p class="quiz-hint">Helps us reserve a priority MDS specialist slot.</p>
+            <div class="opt-grid">
+              <button class="opt-btn" onclick="pick(2, 'Within 48 Hours')"><span>As soon as possible (This week)</span><small>Priority →</small></button>
+              <button class="opt-btn" onclick="pick(2, 'Within 2 Weeks')"><span>Within the next 2 weeks</span><small>→</small></button>
+              <button class="opt-btn" onclick="pick(2, 'Just Checking Cost & EMI')"><span>Just checking cost &amp; 0% EMI options</span><small>→</small></button>
+            </div>
+            <button class="back-link" onclick="goStep(1)">← Back</button>
+          </div>
+
+          <div class="quiz-step" data-step="3">
+            <h2>Do you prefer 0% monthly EMI or lump sum?</h2>
+            <p class="quiz-hint">We offer flexible no-cost EMI plans up to 12 months.</p>
+            <div class="opt-grid">
+              <button class="opt-btn" onclick="pick(3, '0% Monthly EMI')"><span>Yes, show me 0% EMI options</span><small>Popular →</small></button>
+              <button class="opt-btn" onclick="pick(3, 'Direct / Card Payment')"><span>Direct / Card payment</span><small>→</small></button>
+            </div>
+            <button class="back-link" onclick="goStep(2)">← Back</button>
+          </div>
+
+          <div class="quiz-step" data-step="4">
+            <h2>Your Estimate Is Ready!</h2>
+            <p class="quiz-hint">Enter your details to unlock your exact range + claim your Free 3D CBCT Scan slot on WhatsApp.</p>
+            <form id="leadForm">
+              <div class="field">
+                <label for="pName">Your Full Name</label>
+                <input id="pName" type="text" required placeholder="e.g., Rajesh Verma" />
+              </div>
+              <div class="field">
+                <label for="pPhone">WhatsApp Mobile Number</label>
+                <input id="pPhone" type="tel" required placeholder="e.g., 9876543210" />
+              </div>
+              <button type="submit" class="btn-submit">Unlock Estimate &amp; Book Free Scan →</button>
+            </form>
+            <button class="back-link" onclick="goStep(3)">← Back</button>
+          </div>
+
+          <div class="quiz-step" data-step="5">
+            <div class="estimate-result">
+              <span style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:#0B4F4A;">Estimated Treatment Range</span>
+              <strong id="finalRange">₹24,000 – ₹38,000</strong>
+              <span id="finalSummary" style="font-size:0.84rem;color:#334155;"></span>
+            </div>
+            <a id="waConfirmBtn" href="#" target="_blank" rel="noopener" class="btn-submit">Confirm Free Slot on WhatsApp →</a>
+            <p class="quiz-foot">Our implant coordinator replies in under 5 minutes (9 AM – 8 PM).</p>
+          </div>
+
+          <p class="quiz-foot">100% Private · Zero Spam · Direct Clinic Booking (No Middlemen)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why Patients Switch to Us</span>
+          <h2>Conventional Implants vs. 3D Keyhole Implants</h2>
+        </div>
+        <div class="compare-grid">
+          <div class="card">
+            <h3>❌ Conventional Clinics</h3>
+            <ul class="check-list">
+              <li><span>•</span><span>Freehand surgery with stitches, swelling &amp; 4–6 months wait.</span></li>
+              <li><span>•</span><span>Unclear implant brand &amp; hidden crown/abutment charges later.</span></li>
+              <li><span>•</span><span>Handled by rotating junior dentists instead of MDS specialists.</span></li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>✅ Lumina 3D-Guided Protocol</h3>
+            <ul class="check-list">
+              <li><span>✓</span><span>Computer-guided keyhole placement — virtually painless, minimal swelling.</span></li>
+              <li><span>✓</span><span>Authentic Straumann / Nobel Biocare implants with sealed warranty card.</span></li>
+              <li><span>✓</span><span>Written upfront quote + 0% EMI before any treatment begins.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Verified Patient Stories</span>
+          <h2>420+ Permanent Smiles Restored</h2>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"I put off my molar implant for 3 years out of fear of pain. The 3D-guided procedure took 25 minutes and I ate soft dinner the exact same evening."</p>
+            <div class="reviewer">Amitabh Kulkarni <span>Single Swiss Implant · Verified Google Review</span></div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Got my mother's full lower arch fixed with All-on-4 implants. Zero hidden charges — the exact quote we got on consultation day was our final bill."</p>
+            <div class="reviewer">Priya Deshmukh <span>Full Arch Implants · Verified Google Review</span></div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Cleanest dental studio I've visited. Loved that they showed the 3D bone scan on screen first and offered a comfortable 6-month 0% EMI."</p>
+            <div class="reviewer">Sandeep Mehra <span>2 Implants + Crowns · Verified Google Review</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Simple 3-Step Journey</span>
+          <h2>From Missing Tooth to Permanent Smile</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="card">
+            <span class="step-badge">STEP 01 · DAY 1</span>
+            <h3>Free 3D CBCT Scan &amp; Exact Quote</h3>
+            <p>Meet our senior MDS Implantologist, inspect your bone scan in 3D, and receive a transparent written treatment &amp; EMI plan.</p>
+          </div>
+          <div class="card">
+            <span class="step-badge">STEP 02 · 30–45 MINS</span>
+            <h3>Painless Guided Placement</h3>
+            <p>Digital stent guides the implant with pinpoint accuracy under local anesthesia — stitchless and back to normal routine quickly.</p>
+          </div>
+          <div class="card">
+            <span class="step-badge">STEP 03 · PERMANENT</span>
+            <h3>Natural Zirconia Crown + Warranty</h3>
+            <p>Custom shade-matched Zirconia teeth designed to look, feel, and chew exactly like natural teeth — backed by a 15-year warranty.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Common Questions</span>
+          <h2>Everything You Want to Know First</h2>
+        </div>
+        <div class="faq-wrap">
+          <details open>
+            <summary>Is the dental implant procedure painful?</summary>
+            <p>No. The area is completely numbed using painless topical gel + local anesthesia, and 3D keyhole guidance avoids major cuts or stitches. Most patients compare it to a routine filling.</p>
+          </details>
+          <details>
+            <summary>What is included in the ₹24,000+ estimate — any hidden costs?</summary>
+            <p>During your free consultation, you get an all-inclusive written quote covering the genuine branded implant fixture, abutment, and Zirconia crown — zero surprise add-ons later.</p>
+          </details>
+          <details>
+            <summary>Can diabetic or senior (60+) patients get dental implants?</summary>
+            <p>Yes! As long as blood sugar is reasonably controlled, guided implants are safe and life-changing for senior patients tired of loose dentures.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Demo Funnel Built by <a href="/" style="text-decoration:underline;font-weight:600;">ShipFix (Saksham Singla)</a> · Clinic Name, Reviews &amp; Offer Customized Per Client
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+919876543210" class="mb-call">Call Clinic</a>
+    <a href="#estimator" class="mb-wa">Free 3D Scan &amp; Cost →</a>
+  </div>
+
+  <script>
+    const CLINIC_WHATSAPP = "919876543210";
+    const state = { need: "", range: "", timeline: "", payment: "" };
+
+    function goStep(step) {
+      document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
+      document.querySelector(`.quiz-step[data-step="${step}"]`).classList.add('active');
+      const pct = step >= 5 ? 100 : step * 25;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('stepLabel').textContent = step >= 5 ? 'Estimate Unlocked ✓' : `Step ${step} of 4`;
+    }
+
+    function pick(step, value, range) {
+      if (step === 1) { state.need = value; state.range = range; goStep(2); }
+      else if (step === 2) { state.timeline = value; goStep(3); }
+      else if (step === 3) { state.payment = value; goStep(4); }
+    }
+
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('pName').value.trim();
+      const phone = document.getElementById('pPhone').value.trim();
+
+      // Clean conversion tracking hooks (Meta Pixel + GA4 ready)
+      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: state.need });
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'implant_estimator' });
+
+      document.getElementById('finalRange').textContent = state.range || 'Free 3D Consultation';
+      document.getElementById('finalSummary').textContent = `${state.need} · ${state.timeline} · ${state.payment}`;
+
+      const msg = `Hi Lumina Dental! I completed the Implant Cost Estimator:\n• Name: ${name}\n• Phone: ${phone}\n• Need: ${state.need}\n• Timeline: ${state.timeline}\n• Preference: ${state.payment}\nPlease confirm my Free 3D CBCT Consultation slot.`;
+      document.getElementById('waConfirmBtn').href = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      goStep(5);
+    });
+  </script>
+</body>
+</html>

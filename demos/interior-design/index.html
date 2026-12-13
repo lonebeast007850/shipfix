@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnkey 3BHK & Villa Interiors in 45 Days | AuraSpace Studio</title>
+  <meta name="description" content="Fixed-price luxury home interiors with 45-day guaranteed handover & 10-year warranty. Calculate your instant turnkey home estimate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --white: #FFFFFF;
+      --charcoal: #1A1816;
+      --muted: #5C554E;
+      --brass: #A67B37;
+      --brass-soft: #F3EAD8;
+      --border: #E5DED3;
+      --wa: #16A34A;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--charcoal);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.022em;
+      line-height: 1.16;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      background: var(--charcoal);
+      color: #F3EAD8;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding: 10px 0;
+      gap: 10px;
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.02rem;
+      min-width: 0;
+    }
+    .studio-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: var(--charcoal);
+      color: #E7C888;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .header-cta {
+      background: var(--charcoal);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-cta:hover { background: #2E2A26; }
+
+    /* Hero */
+    .hero { padding: 38px 0 56px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .stars { color: #D97706; }
+    .hero h1 { font-size: clamp(1.95rem, 4vw, 3rem); margin-bottom: 14px; }
+    .hero h1 span { color: var(--brass); }
+    .hero-sub { color: var(--muted); font-size: 1.02rem; margin-bottom: 20px; }
+    .hero-img-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(26, 24, 22, 0.1);
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.05rem; color: var(--charcoal); }
+    .stat-box span { font-size: 0.76rem; color: var(--muted); }
+
+    /* Estimator Card */
+    .quiz-card {
+      background: var(--white);
+      border: 2px solid var(--charcoal);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 22px 48px rgba(26, 24, 22, 0.12);
+    }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brass);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .bar-bg { height: 6px; background: var(--brass-soft); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+    .bar-fill { height: 100%; width: 25%; background: var(--charcoal); transition: width 0.25s ease; }
+    .quiz-card h2 { font-size: 1.26rem; margin-bottom: 6px; }
+    .quiz-hint { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+    .q-step { display: none; }
+    .q-step.active { display: block; }
+    .opt-stack { display: grid; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--brass); background: var(--brass-soft); }
+    .opt-btn small { font-size: 0.78rem; color: var(--muted); font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .field input:focus { outline: none; border-color: var(--charcoal); }
+    .btn-submit {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--wa);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-submit:hover { background: #15803D; }
+    .back-btn {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .result-box {
+      background: var(--brass-soft);
+      border: 1px solid rgba(166, 123, 55, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .result-box strong { display: block; font-size: 1.35rem; color: var(--charcoal); margin: 4px 0; }
+    .quiz-foot { margin-top: 14px; font-size: 0.76rem; color: var(--muted); text-align: center; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .white-sec { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { text-align: center; max-width: 660px; margin: 0 auto 34px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 0.96rem; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card.featured { border: 2px solid var(--charcoal); background: #FCFBF8; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .card p { font-size: 0.91rem; color: var(--muted); }
+    .list { list-style: none; display: grid; gap: 11px; font-size: 0.92rem; color: var(--muted); }
+    .list li { display: flex; gap: 10px; align-items: flex-start; }
+
+    .proj-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .proj-meta span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      color: var(--charcoal);
+    }
+    .step-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--charcoal);
+      color: #F3EAD8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    summary {
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::after { content: "+"; font-size: 1.25rem; color: var(--brass); }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 0.91rem; color: var(--muted); }
+
+    footer { text-align: center; padding: 28px 20px; font-size: 0.82rem; color: var(--muted); }
+
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: none;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(26, 24, 22, 0.08);
+    }
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .mb-call { background: var(--brass-soft); color: var(--charcoal); }
+    .mb-wa { background: var(--wa); color: #fff; }
+
+    @media (min-width: 881px) {
+      body { padding-bottom: 0; }
+      .mobile-bar { display: none !important; }
+    }
+    @media (max-width: 880px) {
+      .hero-grid, .two-col, .three-col { grid-template-columns: 1fr; }
+      .studio-brand { font-size: 0.9rem; }
+      .header-cta { padding: 8px 12px; font-size: 0.8rem; }
+      .mobile-bar { display: flex; }
+      .mobile-bar a { white-space: nowrap; font-size: 0.84rem; }
+      .hero { padding: 24px 0 40px; }
+      section { padding: 42px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Free 3D Floorplan + Itemized Turnkey BOQ (Worth ₹15,000) for Possession-Ready Homes</div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="studio-brand">
+        <span class="studio-mark">AS</span>
+        <span>AuraSpace Turnkey Interiors</span>
+      </div>
+      <a href="#calculator" class="header-cta">Get Instant Quote →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="trust-pill">
+            <span class="stars">★★★★★</span>
+            <span>4.9/5 Rating · 180+ Luxury Homes Handed Over</span>
+          </div>
+          <h1>Bespoke 3BHK &amp; Villa Interiors Delivered in <span>45 Days</span> — Fixed Price, Zero Hidden Costs</h1>
+          <p class="hero-sub">
+            Factory-finished German hardware, Italian-inspired finishes, and a written penalty-backed handover date. Get an instant itemized estimate in 30 seconds before speaking with our Principal Designer.
+          </p>
+          <div class="hero-img-wrap">
+            <img src="../../assets/interior-hero.jpg" alt="AuraSpace luxury warm-minimalist living room" />
+          </div>
+          <div class="stats-strip">
+            <div class="stat-box"><strong>45 Days</strong><span>Penalty-Backed Handover</span></div>
+            <div class="stat-box"><strong>10-Yr Warranty</strong><span>Hettich / Blum Hardware</span></div>
+            <div class="stat-box"><strong>0% Escalation</strong><span>Locked Written BOQ</span></div>
+          </div>
+        </div>
+
+        <!-- 4-Step Qualifier Card -->
+        <div class="quiz-card" id="calculator">
+          <div class="quiz-top">
+            <span>Instant Turnkey Estimator</span>
+            <span id="stepText">Step 1 of 4</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+
+          <div class="q-step active" data-step="1">
+            <h2>Select your property type</h2>
+            <p class="quiz-hint">We specialize in complete end-to-end residential interiors.</p>
+            <div class="opt-stack">
+              <button class="opt-btn" onclick="selectOpt(1, '2 BHK Residence', '₹9.5L – ₹14L')"><span>2 BHK Residence</span><small>850–1,200 sq.ft →</small></button>
+              <button class="opt-btn" onclick="selectOpt(1, '3 BHK Residence', '₹14L – ₹24L')"><span>3 BHK Residence</span><small>Most popular →</small></button>
+              <button class="opt-btn" onclick="selectOpt(1, '4 BHK / Penthouse', '₹24L – ₹42L')"><span>4 BHK / Penthouse</span><small>Luxury tier →</small></button>
+              <button class="opt-btn" onclick="selectOpt(1, 'Independent Villa / Duplex', '₹35L – ₹75L+')"><span>Independent Villa / Duplex</span><small>Bespoke →</small></button>
+            </div>
+          </div>
+
+          <div class="q-step" data-step="2">
+            <h2>When is your home possession / start date?</h2>
+            <p class="quiz-hint">Helps us allocate a dedicated senior architect &amp; production slot.</p>
+            <div class="opt-stack">
+              <button class="opt-btn" onclick="selectOpt(2, 'Ready Now / Within 30 Days')"><span>Already have keys / Next 30 days</span><small>Priority →</small></button>
+              <button class="opt-btn" onclick="selectOpt(2, 'In 1–3 Months')"><span>Possession in 1–3 months</span><small>→</small></button>
+              <button class="opt-btn" onclick="selectOpt(2, '3+ Months Out')"><span>Planning 3+ months ahead</span><small>→</small></button>
+            </div>
+            <button class="back-btn" onclick="setStep(1)">← Back</button>
+          </div>
+
+          <div class="q-step" data-step="3">
+            <h2>Preferred finish &amp; budget range?</h2>
+            <p class="quiz-hint">Every tier uses BWP marine ply and soft-close Hettich/Blum fittings.</p>
+            <div class="opt-stack">
+              <button class="opt-btn" onclick="selectOpt(3, 'Signature Modern', 1.0)"><span>Signature Modern</span><small>Matte laminates + Acrylic →</small></button>
+              <button class="opt-btn" onclick="selectOpt(3, 'Luxe Editorial', 1.35)"><span>Luxe Editorial</span><small>PU + Veneers + Fluted Glass →</small></button>
+              <button class="opt-btn" onclick="selectOpt(3, 'Bespoke Ultra-Luxe', 1.75)"><span>Bespoke Ultra-Luxe</span><small>Italian Marble + Smart Home →</small></button>
+            </div>
+            <button class="back-btn" onclick="setStep(2)">← Back</button>
+          </div>
+
+          <div class="q-step" data-step="4">
+            <h2>Unlock Your Itemized Estimate</h2>
+            <p class="quiz-hint">Receive your ballpark BOQ + book a free 3D floorplan walkthrough on WhatsApp.</p>
+            <form id="interiorForm">
+              <div class="field">
+                <label for="hName">Your Name</label>
+                <input id="hName" type="text" required placeholder="e.g., Rohan Malhotra" />
+              </div>
+              <div class="field">
+                <label for="hCity">Project / Society Name &amp; City</label>
+                <input id="hCity" type="text" required placeholder="e.g., DLF Crest, Gurgaon" />
+              </div>
+              <button type="submit" class="btn-submit">Show Estimate &amp; Book Free 3D Call →</button>
+            </form>
+            <button class="back-btn" onclick="setStep(3)">← Back</button>
+          </div>
+
+          <div class="q-step" data-step="5">
+            <div class="result-box">
+              <span style="font-size:0.76rem;font-weight:700;text-transform:uppercase;color:#A67B37;">Estimated Turnkey Range</span>
+              <strong id="outRange">₹14L – ₹24L</strong>
+              <span id="outMeta" style="font-size:0.84rem;color:#5C554E;"></span>
+            </div>
+            <a id="waDesignBtn" href="#" target="_blank" rel="noopener" class="btn-submit">Send Floorplan on WhatsApp →</a>
+            <p class="quiz-foot">Senior Designer responds within 15 minutes with sample BOQ PDF.</p>
+          </div>
+
+          <p class="quiz-foot">Direct Principal Architect Studio · No Call-Center Spam</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="white-sec">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Why Homeowners Choose Turnkey</span>
+          <h2>Local Contractors vs. AuraSpace Studio</h2>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3>❌ Local Carpenters &amp; Unorganized Vendors</h3>
+            <ul class="list">
+              <li><span>•</span><span>"2 months" turns into 6 months of daily site chasing.</span></li>
+              <li><span>•</span><span>Final bill jumps 30–40% midway through execution.</span></li>
+              <li><span>•</span><span>Manual site pasting peels, bubbles, and lacks warranty.</span></li>
+            </ul>
+          </div>
+          <div class="card featured">
+            <h3>✅ AuraSpace Factory-Finish Studio</h3>
+            <ul class="list">
+              <li><span>✓</span><span>Penalty-backed 45-day handover timeline in your contract.</span></li>
+              <li><span>✓</span><span>Line-by-line locked BOQ — zero hidden escalation charges.</span></li>
+              <li><span>✓</span><span>Precision German CNC edge-banding + 10-year hardware warranty.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Recently Delivered Homes</span>
+          <h2>Real Spaces, Real Timelines</h2>
+        </div>
+        <div class="three-col">
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <h3 style="margin-top:8px;">3 BHK — Prestige Lakeside</h3>
+            <div class="proj-meta"><span>1,850 sq.ft</span><span>43 Days</span><span>₹19.4L Turnkey</span></div>
+            <p>"Exact 3D renders came to life down to the brass profiles. Handed over 2 days before our Griha Pravesh date."</p>
+          </div>
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <h3 style="margin-top:8px;">4 BHK — DLF Privana</h3>
+            <div class="proj-meta"><span>2,700 sq.ft</span><span>48 Days</span><span>₹34L Luxe</span></div>
+            <p>"Living abroad, we needed a team we didn't have to babysit. Weekly video walkthroughs and zero budget surprises."</p>
+          </div>
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <h3 style="margin-top:8px;">Duplex Villa — Jubilee Hills</h3>
+            <div class="proj-meta"><span>3,600 sq.ft</span><span>55 Days</span><span>₹48L Bespoke</span></div>
+            <p>"The fluted walnut wall and German kitchen hardware look straight out of an architecture magazine."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="white-sec">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">How We Work</span>
+          <h2>3 Transparent Milestones to Move-In</h2>
+        </div>
+        <div class="three-col">
+          <div class="card">
+            <span class="step-tag">PHASE 01 · WEEK 1</span>
+            <h3>3D Design &amp; Locked BOQ</h3>
+            <p>Share your floorplan, pick real material swatches, and finalize photorealistic 3D renders with an exact locked price.</p>
+          </div>
+          <div class="card">
+            <span class="step-tag">PHASE 02 · WEEKS 2–5</span>
+            <h3>Factory Production &amp; Site Civil</h3>
+            <p>While false ceiling, lighting &amp; electrical finish on site, your modular units are precision-built dust-free in our factory.</p>
+          </div>
+          <div class="card">
+            <span class="step-tag">PHASE 03 · WEEK 6</span>
+            <h3>Installation &amp; 10-Yr Handover</h3>
+            <p>Clean 7-day installation, 50-point quality snag check, deep cleaning, and formal handover with warranty certificates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">FAQs</span>
+          <h2>Answers Before You Book</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How do you guarantee no price increases after signing?</summary>
+            <p>We freeze every material SKU, laminate code, hardware brand, and square-foot measurement in our written BOQ before factory production starts. Unless you add new scope, the price never moves.</p>
+          </details>
+          <details>
+            <summary>What are the payment stages?</summary>
+            <p>Milestone-linked payments: 10% booking/3D design, 40% upon factory production kickoff, 40% on factory dispatch to site, and final 10% only after your snag-free handover.</p>
+          </details>
+          <details>
+            <summary>Do you handle full civil, electrical &amp; false ceiling too?</summary>
+            <p>Yes — single-point turnkey accountability covering modular kitchens, wardrobes, false ceiling, cove lighting, painting, marble/wood paneling, and soft furnishings.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Demo Funnel Built by <a href="/" style="text-decoration:underline;font-weight:600;">ShipFix (Saksham Singla)</a> · Customized Per Interior Studio / Home Remodeler
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+919876543210" class="mb-call">Call Architect</a>
+    <a href="#calculator" class="mb-wa">Get 30-Sec Quote →</a>
+  </div>
+
+  <script>
+    const STUDIO_WHATSAPP = "919876543210";
+    const BASE_PRICES = {
+      '2 BHK Residence': [10, 14],
+      '3 BHK Residence': [15, 22],
+      '4 BHK / Penthouse': [24, 34],
+      'Independent Villa / Duplex': [36, 55]
+    };
+    const info = { home: "", timeline: "", tier: "", mult: 1.0 };
+
+    function setStep(step) {
+      document.querySelectorAll('.q-step').forEach(el => el.classList.remove('active'));
+      document.querySelector(`.q-step[data-step="${step}"]`).classList.add('active');
+      document.getElementById('barFill').style.width = (step >= 5 ? 100 : step * 25) + '%';
+      document.getElementById('stepText').textContent = step >= 5 ? 'Estimate Ready ✓' : `Step ${step} of 4`;
+    }
+
+    function selectOpt(step, val, extra) {
+      if (step === 1) { info.home = val; setStep(2); }
+      else if (step === 2) { info.timeline = val; setStep(3); }
+      else if (step === 3) { info.tier = val; info.mult = Number(extra) || 1.0; setStep(4); }
+    }
+
+    document.getElementById('interiorForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('hName').value.trim();
+      const city = document.getElementById('hCity').value.trim();
+
+      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: info.home });
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'interior_estimator' });
+
+      const [minBase, maxBase] = BASE_PRICES[info.home] || [14, 22];
+      const low = Math.round(minBase * info.mult);
+      const high = Math.round(maxBase * info.mult);
+      const computedRange = `₹${low}L – ₹${high}L`;
+
+      document.getElementById('outRange').textContent = computedRange;
+      document.getElementById('outMeta').textContent = `${info.home} · ${info.timeline} · ${info.tier} Finish`;
+
+      const msg = `Hi AuraSpace! I just completed the Turnkey Interior Estimator:\n• Name: ${name}\n• Project/City: ${city}\n• Property: ${info.home}\n• Possession: ${info.timeline}\n• Finish Tier: ${info.tier}\n• Shown Estimate: ${computedRange}\nPlease share the sample BOQ & available slot for a free 3D consultation.`;
+      document.getElementById('waDesignBtn').href = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      setStep(5);
+    });
+  </script>
+</body>
+</html>

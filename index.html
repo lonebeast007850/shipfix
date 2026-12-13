@@ -268,6 +268,17 @@
     .proof-card h3 { font-size: 16.5px; font-weight: 850; }
     .proof-card p { font-size: 13.3px; color: var(--muted); }
     .proof-link { margin-top: auto; font-size: 13.5px; font-weight: 750; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .demo-proof-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .demo-proof-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .demo-proof-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+    .demo-proof-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 
     /* Brief Builder */
     .brief-box {
@@ -320,7 +331,7 @@
     #toast.show { opacity: 1; }
 
     @media (max-width: 840px) {
-      .guarantee-strip, .audit-shell, .pricing, .proof-grid, .form-grid { grid-template-columns: 1fr; }
+      .guarantee-strip, .audit-shell, .pricing, .proof-grid, .demo-proof-grid, .form-grid { grid-template-columns: 1fr; }
       .score-card { position: static; }
       .nav-links .hide-sm { display: none; }
     }
@@ -467,9 +478,9 @@
             <p class="plan-desc">Replace generic purple-gradient AI templates with a sharp, credible product site.</p>
             <ul>
               <li>Editorial mobile-first UI engineered for real trust</li>
-              <li>Interactive live calculator, audit tool, or booking flow</li>
-              <li>Sub-second load + SEO/OpenGraph + zero console errors</li>
-              <li>Clean static/Next.js source + custom domain deploy</li>
+              <li>Interactive live calculator, audit tool, or WhatsApp booking flow</li>
+              <li>Sub-second load + Meta Pixel / GA4 / SEO hooks + zero console errors</li>
+              <li>Clean static/Next.js source + deploy (<a href="/demos/dental-clinic/" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Dental ↗</a> · <a href="/demos/interior-design/" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Interiors ↗</a>)</li>
             </ul>
             <a class="btn btn-ink" href="#scope" onclick="selectPkg('Conversion Landing Page ($249 / 48h)')">Choose $249 Rebuild</a>
           </div>
@@ -514,6 +525,27 @@
             <h3>TabRelic</h3>
             <p>Zero-tracking Chrome/Edge workspace &amp; tab session manager built for instant state capture and reliable local browser restoration.</p>
             <a class="proof-link" href="https://tabrelic.onrender.com" target="_blank" rel="noopener">Test Live App ↗</a>
+          </div>
+        </div>
+
+        <div class="demo-proof-grid">
+          <div class="demo-proof-card">
+            <img class="demo-proof-img" src="/assets/dental-hero.jpg" alt="Lumina Dental Implants conversion funnel demo" loading="lazy" />
+            <div class="demo-proof-body">
+              <span class="proof-tag">Live Conversion Funnel Demo · Healthcare Ads</span>
+              <h3>Lumina Dental &amp; Implant Studio</h3>
+              <p>Zero-nav-leak Meta Ads landing page with ad-matched hero, interactive 4-step implant cost estimator, 1-tap pre-filled WhatsApp booking, and Pixel/GA4 events.</p>
+              <a class="proof-link" href="/demos/dental-clinic/" target="_blank" rel="noopener">Open Interactive Dental Funnel ↗</a>
+            </div>
+          </div>
+          <div class="demo-proof-card">
+            <img class="demo-proof-img" src="/assets/interior-hero.jpg" alt="AuraSpace Luxury Turnkey Interiors conversion funnel demo" loading="lazy" />
+            <div class="demo-proof-body">
+              <span class="proof-tag">Live Conversion Funnel Demo · High-Ticket Interiors</span>
+              <h3>AuraSpace Turnkey Interiors</h3>
+              <p>Direct-response 3BHK &amp; villa remodeling funnel with interactive property + finish-tier budget qualifier, 45-day proof framework, and sub-second mobile load.</p>
+              <a class="proof-link" href="/demos/interior-design/" target="_blank" rel="noopener">Open Interactive Interiors Funnel ↗</a>
+            </div>
           </div>
         </div>
       </div>
